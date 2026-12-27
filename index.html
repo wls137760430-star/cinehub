@@ -448,8 +448,9 @@
         <ol class="steps">
           <li>到 <a href="https://www.themoviedb.org/signup" target="_blank" rel="noopener">themoviedb.org</a> 免费注册账号；</li>
           <li>打开 <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">设置 → API</a>，申请开发者 API Key（个人非商业用途免费）；</li>
-          <li>复制 <b>API Read Access Token</b>（推荐，走安全请求头）或 <b>API Key (v3)</b> 粘贴到上方，点「接入并浏览」。</li>
+          <li>复制 <b>API Read Access Token</b>（很长的一串，约 200 个字符，推荐）或 <b>API Key (v3)</b>（32 位）粘贴到上方，点「接入并浏览」。两种都支持，粘贴时带入的空格和换行会自动去除。</li>
         </ol>
+        <p class="desc" style="margin-top:10px">如果在预览环境里接入时提示网络失败（Load failed），多半是预览沙箱拦截了外部请求，不代表 Key 有问题——请到正式站点 <a href="https://wls137760430-star.github.io/cinehub/" target="_blank" rel="noopener">wls137760430-star.github.io/cinehub</a> 上接入，并检查网络 / 代理是否能访问 TMDB。</p>
         <div class="row" style="margin-top:14px">
           <button class="btn small" id="tmdbExportBtn" type="button">导出已加载 TMDB 条目 JSON</button>
         </div>
@@ -2138,7 +2139,8 @@ var state = { q:"", cat:"all", region:"all", genre:"all", sort:"rate", current:n
 /* TMDB 在线目录状态：key 仅存内存（本次打开期间），不落盘 */
 var tmdb = { key:"", cat:"all", genre:"all", region:"all", sort:"popularity.desc",
   page:1, totalPages:0, totalResults:0, items:[], loading:false,
-  genres:{}, genreList:[], cache:{}, collected:{}, collectedCount:0 };
+  genres:{}, genreList:[], cache:{}, collected:{}, collectedCount:0,
+  host:"", authMode:"" }; /* host/authMode 记录上次成功的接入方式，避免反复重试失败的组合 */
 
 /* ============ 工具 ============ */
 function $(s){ return document.querySelector(s); }
@@ -2407,8 +2409,8 @@ function openDetail(f){
     $("#detailBody").innerHTML='<p class="synopsis" style="padding:18px 4px">正在从 TMDB 加载《'+esc(f.title)+'》的导演、主演、预告与观看渠道…</p>';
     $("#modal").classList.add("show"); document.body.style.overflow="hidden";
     loadTmdbDetail(f).then(function(){ f.detailLoading=false; openDetail(f); },
-      function(){ f.detailLoading=false; f.detailLoaded=true; openDetail(f);
-        toast("TMDB 详情加载失败，先显示目录信息"); });
+      function(e){ f.detailLoading=false; f.detailLoaded=true; openDetail(f);
+        toast("TMDB 详情加载失败，先显示目录信息"+(e&&e.kind==="network"?"（网络连不上 TMDB）":"")); });
     return;
   }
   var hasSrc=f.sources&&f.sources.length;
@@ -3102,25 +3104,91 @@ function tmdbCatSpec(cat){
     default: return {endpoints:["movie","tv"],params:{}};
   }
 }
+/* 清洗粘贴的凭证：去掉首尾及内部空白/换行、零宽字符、引号和 Bearer 前缀 */
+function tmdbCleanKey(raw){
+  return String(raw||"")
+    .replace(/[\u200b-\u200d\ufeff]/g,"")
+    .trim()
+    .replace(/^["']+|["']+$/g,"")
+    .replace(/^bearer\s+/i,"")
+    .replace(/\s+/g,"");
+}
+/* 长 Read Access Token 是三段式 JWT；API Key (v3) 是 32 位十六进制 */
 function tmdbIsToken(key){ return key.split(".").length===3 && key.length>50; }
+/* Token 的载荷里 aud 字段就是对应的 API Key，可作无请求头的备用鉴权方式 */
+function tmdbTokenAud(key){
+  try{
+    var part=key.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");
+    while(part.length%4) part+="=";
+    var aud=JSON.parse(atob(part)).aud;
+    return /^[a-f0-9]{32}$/i.test(aud||"") ? aud : "";
+  }catch(e){ return ""; }
+}
+var TMDB_HOSTS=["https://api.themoviedb.org/3","https://api.tmdb.org/3"];
+var TMDB_SITE_LINK='<a href="https://wls137760430-star.github.io/cinehub/" target="_blank" rel="noopener">正式站点 wls137760430-star.github.io/cinehub</a>';
+function tmdbError(kind, message, short, html){
+  var e=new Error(message); e.kind=kind; e.short=short||message; e.html=html||esc(message);
+  return e;
+}
+function tmdbNetworkError(){
+  return tmdbError("network",
+    "连不上 TMDB 服务器（网络 / 跨域被拦截，已自动尝试备用域名仍失败）。这通常不是 Key 的问题：预览环境可能拦截外部请求，请改到正式站点 https://wls137760430-star.github.io/cinehub/ 上接入；若在正式站点也失败，请检查网络 / 代理 / 广告拦截是否能访问 api.themoviedb.org。",
+    "连不上 TMDB 服务器，请到正式站点接入或检查网络",
+    "连不上 TMDB 服务器（网络 / 跨域被拦截，已自动尝试备用域名仍失败）。这通常不是 Key 的问题：预览环境可能拦截外部请求，请改到"+TMDB_SITE_LINK+"上接入；若在正式站点也失败，请检查网络 / 代理 / 广告拦截是否能访问 api.themoviedb.org。");
+}
+function setTmdbStatus(html){ $("#tmdbStatus").innerHTML=html; }
 function tmdbFetch(path, params){
   params=params||{};
   var qs=["language=zh-CN","include_adult=false"];
   Object.keys(params).forEach(function(k){
     if(params[k]!=null&&params[k]!=="") qs.push(encodeURIComponent(k)+"="+encodeURIComponent(params[k]));
   });
-  var headers={accept:"application/json"};
-  if(tmdbIsToken(tmdb.key)) headers.Authorization="Bearer "+tmdb.key;
-  else qs.push("api_key="+encodeURIComponent(tmdb.key));
-  var url="https://api.themoviedb.org/3"+path+"?"+qs.join("&");
-  var cacheKey=path+"?"+qs.filter(function(q){return q.indexOf("api_key=")!==0;}).join("&");
+  var cacheKey=path+"?"+qs.join("&");
   if(tmdb.cache[cacheKey]) return Promise.resolve(tmdb.cache[cacheKey]);
-  return fetch(url,{headers:headers}).then(function(r){
-    if(r.status===401) throw new Error("TMDB Key 无效（401），请检查是否复制完整");
-    if(r.status===429) throw new Error("TMDB 请求太频繁（429），稍等几秒再试");
-    if(!r.ok) throw new Error("TMDB 请求失败（HTTP "+r.status+"）");
-    return r.json();
-  }).then(function(data){ tmdb.cache[cacheKey]=data; return data; });
+  var isToken=tmdbIsToken(tmdb.key);
+  var aud=isToken?tmdbTokenAud(tmdb.key):"";
+  var preferredMode=tmdb.authMode||(isToken?"bearer":"key");
+  var hosts=tmdb.host?[tmdb.host].concat(TMDB_HOSTS.filter(function(h){return h!==tmdb.host;})):TMDB_HOSTS;
+  /* 尝试顺序：上次成功的组合 → 备用域名 →（Token 时）改用 api_key 参数的简单请求 */
+  var attempts=[];
+  hosts.forEach(function(h){ attempts.push({host:h,mode:preferredMode}); });
+  if(isToken&&aud&&preferredMode==="bearer") attempts.push({host:hosts[0],mode:"key"});
+  function tryAttempt(i, lastAuthError){
+    if(i>=attempts.length){
+      if(lastAuthError) throw lastAuthError;
+      throw tmdbNetworkError();
+    }
+    var a=attempts[i];
+    var url=a.host+path+"?"+qs.join("&")+
+      (a.mode==="key"?"&api_key="+encodeURIComponent(isToken?aud:tmdb.key):"");
+    var headers={accept:"application/json"};
+    if(a.mode==="bearer") headers.Authorization="Bearer "+tmdb.key;
+    var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+    var timer=ctrl?setTimeout(function(){ctrl.abort();},12000):null;
+    return fetch(url,{headers:headers,signal:ctrl?ctrl.signal:undefined}).then(function(r){
+      if(timer) clearTimeout(timer);
+      if(r.status===401||r.status===403){
+        /* 鉴权失败先试下一种鉴权方式，全部失败才报 Key 问题 */
+        var authErr=tmdbError("auth",
+          "TMDB 鉴权失败（HTTP "+r.status+"）：Key / Token 无效或复制不完整。请重新复制完整的 Read Access Token（约 200 个字符）或 32 位 API Key (v3) 再试；若刚在 TMDB 重新生成过，请用最新的一份。",
+          "TMDB 鉴权失败，请检查 Key 是否复制完整");
+        for(var j=i+1;j<attempts.length;j++)
+          if(attempts[j].mode!==a.mode) return tryAttempt(j, authErr);
+        throw authErr;
+      }
+      if(r.status===429) throw tmdbError("rate","TMDB 请求太频繁（429），稍等几秒再试");
+      if(!r.ok) throw tmdbError("http","TMDB 请求失败（HTTP "+r.status+"），稍后再试");
+      return r.json().then(function(data){
+        tmdb.host=a.host; tmdb.authMode=a.mode; /* 记住成功的组合 */
+        tmdb.cache[cacheKey]=data; return data;
+      });
+    },function(){
+      if(timer) clearTimeout(timer);
+      /* 网络层失败（Load failed / Failed to fetch / 超时）：换备用域名或鉴权方式再试 */
+      return tryAttempt(i+1, lastAuthError);
+    });
+  }
+  return tryAttempt(0,null);
 }
 function regionName(code){
   if(!code) return "";
@@ -3225,8 +3293,8 @@ function fetchTmdb(){
   }).catch(function(e){
     tmdb.loading=false;
     $("#gridLoading").style.display="none";
-    $("#tmdbStatus").textContent="加载失败："+e.message;
-    toast(e.message);
+    setTmdbStatus("加载失败："+(e.html||esc(e.message)));
+    toast(e.short||e.message);
     renderTmdbGrid();
   });
 }
@@ -3395,11 +3463,19 @@ function loadTmdbDetail(f){
 
 /* TMDB 接入 / 断开 */
 $("#tmdbConnect").addEventListener("click",function(){
-  var key=$("#tmdbKey").value.trim();
+  var key=tmdbCleanKey($("#tmdbKey").value);
   if(!key){ toast("先粘贴 TMDB API Key 或 Read Access Token"); return; }
-  tmdb.key=key;
-  $("#tmdbStatus").textContent="正在验证 Key 并加载类型列表…";
-  Promise.all([tmdbFetch("/genre/movie/list",{}),tmdbFetch("/genre/tv/list",{})])
+  $("#tmdbKey").value=key; /* 回写清洗后的凭证，去掉粘贴带入的空格/换行 */
+  tmdb.key=key; tmdb.host=""; tmdb.authMode=""; tmdb.cache={};
+  var kind=tmdbIsToken(key)?"Read Access Token":(/^[a-f0-9]{32}$/i.test(key)?"API Key (v3)":"");
+  setTmdbStatus("正在验证"+(kind?(" "+kind):"凭证")+"并加载类型列表…"+
+    (kind?"":"（提示：Read Access Token 约 200 个字符，API Key 为 32 位，你粘贴的长度对不上，仍会尝试接入）"));
+  /* 先单发一个请求探活，成功后会记住可用的域名/鉴权方式，再拉第二个 */
+  tmdbFetch("/genre/movie/list",{}).then(function(movieGenres){
+    return tmdbFetch("/genre/tv/list",{}).then(function(tvGenres){
+      return [movieGenres,tvGenres];
+    });
+  })
   .then(function(parts){
     var seen={}; tmdb.genreList=[];
     parts.forEach(function(part){
@@ -3410,23 +3486,24 @@ $("#tmdbConnect").addEventListener("click",function(){
     });
     tmdb.genreList.sort(function(a,b){return a.name.localeCompare(b.name,"zh");});
     $("#tmdbDisconnect").style.display="inline-flex";
-    $("#tmdbStatus").textContent="已接入 TMDB。目录在下方「TMDB 在线目录」分页浏览，单次筛选最多约 1 万条；Key 仅本次打开期间有效。";
+    setTmdbStatus("已接入 TMDB。目录在下方「TMDB 在线目录」分页浏览，单次筛选最多约 1 万条；Key 仅本次打开期间有效。");
     toast("TMDB 已接入，正在加载上万条目录…");
     tmdb.page=1; tmdb.items=[];
     setMode("tmdb");
     document.getElementById("library").scrollIntoView({behavior:"smooth"});
   })
   .catch(function(e){
-    tmdb.key="";
-    $("#tmdbStatus").textContent="接入失败："+e.message+"。请确认复制完整（推荐 Read Access Token，API Key v3 亦可）。";
-    toast(e.message);
+    tmdb.key=""; tmdb.host=""; tmdb.authMode="";
+    setTmdbStatus("接入失败："+(e.html||esc(e.message)));
+    toast(e.short||e.message);
   });
 });
 $("#tmdbDisconnect").addEventListener("click",function(){
   tmdb.key=""; tmdb.items=[]; tmdb.totalResults=0; tmdb.totalPages=0; tmdb.cache={};
+  tmdb.host=""; tmdb.authMode="";
   $("#tmdbKey").value="";
   $("#tmdbDisconnect").style.display="none";
-  $("#tmdbStatus").textContent="已断开 TMDB，Key 已从内存清除。";
+  setTmdbStatus("已断开 TMDB，Key 已从内存清除。");
   if(state.mode==="tmdb") setMode("tmdb"); else updateStats();
 });
 
