@@ -219,6 +219,92 @@
   .providers span{background:var(--chip);border:1px solid var(--line);border-radius:999px;
     padding:4px 12px;font-size:.85rem;font-weight:600}
   .attr{color:var(--muted);font-size:.8rem;margin:12px 0 0}
+  /* ===== 聚合详情页（合法版）：左剧情+资源 / 右信息+演职 ===== */
+  .sheet{width:min(1080px,100%)}
+  .d-hero{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+    background:var(--card2);margin:-4px -4px 18px}
+  .d-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center 28%}
+  .d-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,9,13,.92) 0%,rgba(8,9,13,.72) 55%,rgba(8,9,13,.35) 100%)}
+  .d-hero-in{position:relative;display:flex;gap:18px;padding:20px 52px 20px 20px;align-items:flex-end;color:#f2f4f8}
+  .d-hero-poster{width:128px;flex:none}
+  .d-hero-poster img,.d-hero-poster .poster-art{border-radius:12px;aspect-ratio:2/3;object-fit:cover;width:100%;
+    box-shadow:0 12px 32px rgba(0,0,0,.5)}
+  .d-hero-poster .poster-art{padding:12px}
+  .d-hero-poster .poster-art .wm{font-size:3.6rem;top:-6px}
+  .d-hero-poster .poster-art .ptitle,.d-hero-poster .poster-art .ptitle.long{font-size:1rem}
+  .d-hero-poster .poster-art .pcat{font-size:.66rem;margin-bottom:4px}
+  .d-hero-poster .poster-art .porig{font-size:.7rem}
+  .d-hero-poster .poster-art .pyear{font-size:.72rem;margin-top:6px}
+  .d-hero-main{min-width:0;flex:1}
+  .d-hero-main h3{margin:0 0 2px;font-size:clamp(1.35rem,3.4vw,2rem);line-height:1.2;color:#fff}
+  .d-orig{color:#c3cbdb;font-size:.92rem;margin-bottom:10px;word-break:break-word}
+  .d-badges{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+  .d-badge{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);color:#fff;
+    border-radius:8px;padding:3px 10px;font-size:.8rem;font-weight:700}
+  .d-badge.rate{background:var(--accent);border-color:var(--accent);color:#1a1405}
+  .d-actions{display:flex;gap:9px;flex-wrap:wrap}
+  .d-actions .btn.ghostlight{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+  .d-actions .btn.ghostlight.on{background:var(--ok);border-color:var(--ok);color:#fff}
+  .d-cols{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:22px;align-items:start}
+  .d-main h4,.d-side h4{margin:0 0 8px;font-size:1.02rem}
+  .d-main .synopsis{margin:0 0 20px}
+  .res-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .res-note{color:var(--muted);font-size:.83rem;margin:2px 0 12px}
+  .res-filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+  .res-filters select{padding:7px 10px;font-size:.87rem;border-radius:9px}
+  .res-filters .flabel{font-size:.83rem;font-weight:800;color:var(--muted)}
+  .res-tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1.5px solid var(--line);margin-bottom:14px}
+  .res-tab{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:800;
+    font-size:.95rem;padding:9px 13px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1.5px;min-height:40px}
+  .res-tab:hover{color:var(--text)}
+  .res-tab.on{color:var(--accent);border-bottom-color:var(--accent)}
+  .res-tab .cnt{background:var(--chip);border:1px solid var(--line);color:var(--text);border-radius:999px;
+    padding:0 8px;font-size:.76rem;margin-left:5px;font-weight:800}
+  .res-tab.on .cnt{background:var(--accent);border-color:var(--accent);color:#1a1405}
+  .ai-pick{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:var(--card2);
+    border:1.5px solid var(--accent);border-radius:14px;padding:13px 15px;margin-bottom:14px}
+  .ai-pick .grow{flex:1;min-width:min(240px,100%)}
+  .ai-pick b.t{font-size:.98rem}
+  .ai-pick .why{color:var(--muted);font-size:.85rem;margin-top:2px}
+  .ai-score{font-size:1.5rem;font-weight:850;color:var(--accent);line-height:1;text-align:center}
+  .ai-score span{display:block;font-size:.68rem;color:var(--muted);font-weight:700;margin-top:3px}
+  .res-list{display:flex;flex-direction:column;gap:10px}
+  .res-card{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--card2);
+    border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+  .res-card.best{border-color:var(--accent)}
+  .res-card .grow{flex:1;min-width:min(230px,100%)}
+  .res-src{font-size:.78rem;font-weight:800;color:var(--accent);letter-spacing:.03em}
+  .res-name{font-weight:750;font-size:.97rem;margin:1px 0 6px;word-break:break-word}
+  .res-tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{background:var(--chip);border:1px solid var(--line);border-radius:7px;padding:2px 8px;
+    font-size:.76rem;font-weight:700;color:var(--muted)}
+  .tag.q{color:var(--text);border-color:var(--muted)}
+  .tag.zh{color:var(--ok);border-color:var(--ok)}
+  .tag.best{background:var(--accent);border-color:var(--accent);color:#1a1405}
+  .res-card .acts{display:flex;gap:8px;flex-wrap:wrap}
+  .res-empty{border:1.5px dashed var(--line);border-radius:14px;padding:22px 18px;color:var(--muted);font-size:.92rem}
+  .res-empty b{color:var(--text)}
+  .add-link{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .add-link input{flex:1;min-width:min(240px,100%)}
+  .region-chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+  .d-side{display:flex;flex-direction:column;gap:18px}
+  .side-box{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+  .side-box dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.9rem}
+  .side-box dt{color:var(--muted);font-weight:700;white-space:nowrap}
+  .side-box dd{margin:0;font-weight:600;word-break:break-word}
+  .cast-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:.9rem}
+  .cast-list li{display:flex;justify-content:space-between;gap:10px}
+  .cast-list .who{font-weight:700}
+  .cast-list .role{color:var(--muted);text-align:right;word-break:break-word}
+  .mylist{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:6px;font-size:.9rem}
+  .mylist li{display:flex;justify-content:space-between;gap:8px;align-items:center}
+  .mylist .rm{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:.95rem;padding:4px 6px;min-height:32px}
+  .mylist .rm:hover{color:var(--accent2)}
+  @media(max-width:860px){
+    .d-cols{grid-template-columns:1fr}
+    .d-hero-in{gap:13px;padding:16px 46px 16px 14px}
+    .d-hero-poster{width:92px}
+  }
 </style>
 </head>
 <body>
@@ -424,10 +510,10 @@
     <div class="sec-head"><h2>链接识别 · 下载</h2><p>粘贴任意视频链接，自动识别类型并给出播放 / 下载方式</p><button class="btn small ghost close-tool" type="button" data-close-tool>收起 ✕</button></div>
     <div class="panel" style="margin-top:14px">
       <div class="row">
-        <input type="url" id="linkInput" placeholder="粘贴链接：YouTube / Bilibili / MP4 直链 / m3u8 / archive.org / 磁力链…" />
+        <input type="url" id="linkInput" placeholder="粘贴你的合法链接：YouTube / Bilibili / Vimeo / MP4 直链 / m3u8 / archive.org…" />
         <button class="btn primary" id="linkGo" type="button">识别链接</button>
       </div>
-      <p class="desc" style="margin-top:10px">支持：YouTube、Bilibili、MP4/WebM/MOV 直链、HLS（.m3u8）、Internet Archive 条目、磁力链 / ed2k。直链与 Archive 文件可直接下载；平台视频生成 yt-dlp 下载命令（请仅下载你拥有版权或已获授权的内容）。</p>
+      <p class="desc" style="margin-top:10px">支持：YouTube、Bilibili、Vimeo、MP4/WebM/MOV 直链、HLS（.m3u8）、Internet Archive 条目。直链与 Archive 文件可直接下载；平台视频生成 yt-dlp 下载命令（请仅下载你拥有版权或已获授权的内容）。在影片详情页的「我的片源」里粘贴链接，可把自有片源挂到对应条目上。</p>
       <div class="result" id="linkResult"></div>
     </div>
   </section>
@@ -503,7 +589,7 @@ title,originalTitle,year,country,category,genre,director,cast,douban,duration,po
 
 <footer>
   <div class="wrap">
-    <p style="margin:0 0 6px">内置目录参照人人影视的分类方式精选整理（电影 / 美剧 / 英剧 / 日剧 / 韩剧 / 国产剧 / 网剧 / 动漫 / 纪录片 / 综艺 / 其他剧），共 1541 条，非任何站点的完整目录复制。扩到上万条走合法数据源：接入 TMDB 官方 API 分页浏览全球影视目录（评分显示为 TMDB 评分），或从你的 GitHub 仓库分片加载 movies.json、批量导入 JSON / CSV。可直接播放的片源来自 Internet Archive 公共领域馆藏与开源电影；其余条目为目录索引，不内置盗版片源，可通过详情页看预告与正版观看渠道，或用链接识别 / 数据源接入自有片源。内置豆瓣评分为参考值，非实时数据，实际以豆瓣条目为准。This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    <p style="margin:0 0 6px">内置目录参照人人影视的分类方式精选整理（电影 / 美剧 / 英剧 / 日剧 / 韩剧 / 国产剧 / 网剧 / 动漫 / 纪录片 / 综艺 / 其他剧），共 1541 条，非任何站点的完整目录复制。扩到上万条走合法数据源：接入 TMDB 官方 API 分页浏览全球影视目录（评分显示为 TMDB 评分），或从你的 GitHub 仓库分片加载 movies.json、批量导入 JSON / CSV。可直接播放的片源来自 Internet Archive 公共领域馆藏与开源电影；详情页资源区只聚合正版观看渠道（TMDB / JustWatch）、YouTube 官方预告与嵌入、以及你通过 GitHub movies.json / 本地导入 / 粘贴链接接入的自有片源，不抓取或索引磁力、网盘分享与第三方盗版在线源。内置豆瓣评分为参考值，非实时数据，实际以豆瓣条目为准。This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
     <p style="margin:0">下载功能仅供保存你拥有版权或已获授权的内容；平台视频请遵守其服务条款。</p>
   </div>
 </footer>
@@ -2402,7 +2488,111 @@ $("#filters").addEventListener("click",function(e){
   state.visible=36; renderGrid();
 });
 $("#loadMore").addEventListener("click",function(){ state.visible+=60; renderGrid(); });
-/* ============ 详情弹窗 ============ */
+/* ============ 聚合详情页（合法版）：正版渠道 + 官方嵌入 + 自有片源 ============ */
+var myList=[]; /* 我的片单：本次打开期间保留，导出 JSON 后可存回 GitHub 长期保存 */
+var detailFilm=null;
+var detailState={tab:"mine",onlyPlayable:false,quality:"all",subLang:"all",region:0};
+
+function filmKey(f){ return (f.title||"")+"|"+(f.year||""); }
+function inMyList(f){ var k=filmKey(f);
+  return myList.some(function(x){return filmKey(x)===k;}); }
+function parseQuality(label){
+  var s=String(label||"");
+  if(/4k|2160p|uhd/i.test(s)) return {p:2160,label:"4K"};
+  var m=s.match(/(\d{3,4})\s*p/i);
+  if(m) return {p:+m[1],label:m[1]+"p"};
+  if(/1080/i.test(s)) return {p:1080,label:"1080p"};
+  if(/720/i.test(s)) return {p:720,label:"720p"};
+  return null;
+}
+function parseResTags(label){
+  var s=String(label||""), tags=[];
+  if(/hdr10\+/i.test(s)) tags.push("HDR10+");
+  else if(/hdr/i.test(s)) tags.push("HDR");
+  if(/dolby\s*vision|杜比视界/i.test(s)) tags.push("杜比视界");
+  if(/中字|中文|简体|繁体|chs|cht/i.test(s)) tags.push("中文字幕");
+  if(/英字|英文|english/i.test(s)) tags.push("英文字幕");
+  if(/完整版|全片/.test(s)) tags.push("完整版");
+  if(/修复/.test(s)) tags.push("修复版");
+  if(/宽银幕/.test(s)) tags.push("宽银幕");
+  var size=s.match(/([\d.]+\s*(?:GB|MB))/i);
+  if(size) tags.push(size[1].replace(/\s+/g,""));
+  return tags;
+}
+function sourceOrigin(s){
+  if(s.origin) return s.origin;
+  var u=String(s.url||"");
+  if(/archive\.org/.test(u)) return "内置公版 · Internet Archive";
+  if(/googleapis\.com|gvt|blender/i.test(u)) return "开源电影直链";
+  return "自有片源";
+}
+function filmResources(f){
+  var provRegions=f.providersByRegion||(f.providers&&f.providers.names&&f.providers.names.length
+    ?[{region:f.providers.region,link:f.providers.link||"",
+       items:f.providers.names.map(function(n){return {name:n,kind:""};})}]
+    :[]);
+  var yt=(f.videos||[]).slice();
+  if(!yt.length&&f.youtube) yt=[{key:f.youtube,name:"官方预告 / 嵌入视频",type:"Trailer",lang:""}];
+  var mine=(f.sources||[]).map(function(s,i){
+    return {kind:"direct",idx:i,label:s.label,url:s.url,origin:sourceOrigin(s),
+      quality:parseQuality(s.label),tags:parseResTags(s.label),playable:true};
+  });
+  (f.embeds||[]).forEach(function(e,i){
+    mine.push({kind:"embed",embedIdx:i,embed:e,label:e.label,origin:e.origin||"我的链接",
+      quality:null,tags:[e.kind==="bilibili"?"B站官方嵌入":"Vimeo 官方嵌入"],playable:true});
+  });
+  var subs=Object.keys(f.subtitles||{}).map(function(k){
+    return {lang:k,name:(typeof SUB_NAMES!=="undefined"&&SUB_NAMES[k])||k,url:f.subtitles[k]};
+  });
+  return {provRegions:provRegions,yt:yt,mine:mine,subs:subs};
+}
+/* AI选版：清晰度 + 中文字幕匹配 + 来源可信度 打分（只在自有/官方片源内选） */
+function aiScore(r,f){
+  var s=0, why=[];
+  if(r.quality){ s+=Math.min(r.quality.p,2160)/2160*50; why.push(r.quality.label+" 清晰度"); }
+  else if(r.kind==="embed"){ s+=26; why.push("平台自适应画质"); }
+  if(r.tags.indexOf("中文字幕")>=0){ s+=20; why.push("带中文字幕"); }
+  else if(f.subtitles&&f.subtitles.zh){ s+=14; why.push("可配中文字幕轨"); }
+  if(/公版|开源/.test(r.origin)){ s+=20; why.push("来源可信（公版/开源）"); }
+  else if(/导入|GitHub/.test(r.origin)){ s+=14; why.push("来自你的片库数据"); }
+  else { s+=10; why.push("你的自有链接"); }
+  if(r.tags.indexOf("完整版")>=0){ s+=6; why.push("完整版"); }
+  if(r.tags.indexOf("HDR")>=0||r.tags.indexOf("HDR10+")>=0||r.tags.indexOf("杜比视界")>=0){
+    s+=4; why.push("HDR 画质"); }
+  return {score:Math.min(100,Math.round(s)),why:why};
+}
+function aiBest(f,res){
+  if(!res.mine.length) return null;
+  var best=null;
+  res.mine.forEach(function(r){
+    var a=aiScore(r,f);
+    if(!best||a.score>best.ai.score) best={res:r,ai:a};
+  });
+  return best;
+}
+function resPasses(r,f){
+  if(detailState.onlyPlayable&&!r.playable) return false;
+  if(detailState.quality!=="all"){
+    if(!r.quality) return false;
+    if(detailState.quality==="4k"&&r.quality.p<2160) return false;
+    if(detailState.quality==="1080"&&r.quality.p<1080) return false;
+    if(detailState.quality==="720"&&r.quality.p<720) return false;
+    if(detailState.quality==="sd"&&r.quality.p>480) return false;
+  }
+  if(detailState.subLang==="zh"&&r.tags.indexOf("中文字幕")<0&&!(f.subtitles&&f.subtitles.zh)) return false;
+  if(detailState.subLang==="en"&&r.tags.indexOf("英文字幕")<0&&!(f.subtitles&&f.subtitles.en)) return false;
+  return true;
+}
+function tagHtml(r,f,isBest){
+  var h="";
+  if(isBest) h+='<span class="tag best">AI选版推荐</span>';
+  if(r.quality) h+='<span class="tag q">'+esc(r.quality.label)+'</span>';
+  r.tags.forEach(function(t){
+    h+='<span class="tag'+(t==="中文字幕"?" zh":"")+'">'+esc(t)+'</span>';
+  });
+  if(f.info) h+='<span class="tag">'+esc(f.info)+'</span>';
+  return h;
+}
 function openDetail(f){
   if(f.tmdbId && tmdb.key && !f.detailLoaded && !f.detailLoading){
     f.detailLoading=true;
@@ -2413,59 +2603,419 @@ function openDetail(f){
         toast("TMDB 详情加载失败，先显示目录信息"+(e&&e.kind==="network"?"（网络连不上 TMDB）":"")); });
     return;
   }
-  var hasSrc=f.sources&&f.sources.length;
-  var rt=ratingOf(f);
-  var watchHtml="";
-  if(f.providers && f.providers.names && f.providers.names.length){
-    watchHtml='<h4 style="margin:16px 0 4px">正版观看渠道（'+esc(f.providers.region)+'）</h4>'+
-      '<div class="providers">'+f.providers.names.map(function(n){return "<span>"+esc(n)+"</span>";}).join("")+"</div>"+
-      (f.providers.link?'<a class="btn small" target="_blank" rel="noopener" href="'+esc(f.providers.link)+'">查看观看渠道 ↗</a>':"")+
-      '<p class="attr">观看渠道数据由 JustWatch 提供（经 TMDB），实际可用性以平台为准。</p>';
-  }
-  var srcRows=hasSrc?(f.sources||[]).map(function(s,i){
-    return '<div class="f"><span class="grow">'+esc(s.label)+'</span>'+
-      '<button class="btn small primary" type="button" data-dplay="'+i+'">播放</button>'+
-      '<a class="btn small gold" href="'+esc(s.url)+'" target="_blank" rel="noopener" download>下载</a></div>';
-  }).join(""):"";
-  $("#detailBody").innerHTML =
-    '<div class="detail-top">'+
-      (f.poster?'<img src="'+esc(f.poster)+'" alt="《'+esc(f.title)+'》海报" />':posterArt(f))+
-      '<div>'+
-        '<h3 id="dTitle">'+esc(f.title)+'</h3>'+
-        '<div class="kv">'+esc(f.originalTitle||"")+'</div>'+
-        (rt?'<div class="kv" style="color:var(--accent);font-size:1.05rem"><b style="color:var(--accent)">'+rt.label+' '+rt.v.toFixed(1)+'</b> '+stars(rt.v)+(f.votes?' <span style="color:var(--muted);font-size:.82rem">'+fmtNum(f.votes)+' 人评分</span>':"")+'</div>':"")+
-        '<div class="kv">分类 <b>'+esc(f.category||"电影")+'</b> · 年份 <b>'+f.year+'</b> · 国家/地区 <b>'+esc(f.country||"—")+'</b>'+(f.info?' · <b>'+esc(f.info)+'</b>':(f.duration?' · 片长 <b>'+f.duration+' 分钟</b>':""))+'</div>'+
-        '<div class="kv">类型 <b>'+esc((f.genre||[]).join(" / ")||"—")+'</b></div>'+
-        '<div class="kv">导演/主创 <b>'+esc(f.director||"—")+'</b></div>'+
-        '<div class="kv">主演 <b>'+esc((f.cast||[]).join("、")||"—")+'</b></div>'+
-      '</div>'+
-    '</div>'+
-    '<p class="synopsis">'+esc(f.synopsis||"")+'</p>'+
-    (hasSrc
-      ? '<h4 style="margin:0 0 4px">播放 / 下载（清晰度档位）</h4><div class="filelist">'+srcRows+'</div>'
-      : '<h4 style="margin:0 0 4px">观看方式</h4><p class="synopsis" style="margin-top:4px">这是目录条目，站内未内置片源。可以先看预告'+(f.providers&&f.providers.names.length?'、通过下方正版渠道观看':'')+'，或把你有权使用的播放链接粘贴到「链接识别」里播放；也可以在 GitHub 的 movies.json 里为它添加 sources 后加载。</p>'+
-        '<div class="row"><button class="btn primary small" type="button" data-goto-tool="linktool">粘贴链接播放</button>'+
-        '<button class="btn small" type="button" data-goto-tool="github">用数据源添加片源</button></div>')+
-    watchHtml+
-    '<div class="extlinks" style="justify-content:flex-start;margin-top:18px">'+
-      (f.tmdbUrl?'<a class="btn small" target="_blank" rel="noopener" href="'+esc(f.tmdbUrl)+'">TMDB 条目</a>':"")+
-      '<a class="btn small" target="_blank" rel="noopener" href="https://search.douban.com/movie/subject_search?search_text='+encodeURIComponent(f.title+" "+f.year)+'">豆瓣条目</a>'+
-      '<a class="btn small" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent((f.originalTitle||f.title)+" "+f.year+" trailer")+'">YouTube 预告</a>'+
-      '<a class="btn small" target="_blank" rel="noopener" href="'+(f.imdbId?("https://www.imdb.com/title/"+encodeURIComponent(f.imdbId)+"/"):("https://www.imdb.com/find/?q="+encodeURIComponent(f.originalTitle||f.title)))+'">IMDb</a>'+
-      (f.youtube?'<button class="btn small" type="button" id="dYt">YouTube 站内播放</button>':"")+
-    '</div>';
+  detailFilm=f;
+  var res=filmResources(f);
+  detailState={tab:res.mine.length?"mine":(res.provRegions.length?"providers":"youtube"),
+    onlyPlayable:false,quality:"all",subLang:"all",region:0};
+  renderDetail();
   $("#modal").classList.add("show");
   document.body.style.overflow="hidden";
-  $("#detailBody").querySelectorAll("[data-dplay]").forEach(function(b){
-    b.addEventListener("click",function(){ closeModal(); playFilm(f,+b.getAttribute("data-dplay"),true); });
+}
+function renderDetail(){
+  var f=detailFilm; if(!f) return;
+  var res=filmResources(f);
+  var rt=ratingOf(f);
+  var best=aiBest(f,res);
+  var provCount=res.provRegions.length?res.provRegions[Math.min(detailState.region,res.provRegions.length-1)].items.length:0;
+  var maxQ=""; res.mine.forEach(function(r){
+    if(r.quality&&(!maxQ||r.quality.p>maxQ.p)) maxQ=r.quality; });
+  var inList=inMyList(f);
+
+  var hero='<div class="d-hero">'+
+    (f.backdrop?'<div class="d-hero-bg" style="background-image:url('+esc(f.backdrop)+')"></div>':"")+
+    '<div class="d-hero-shade"></div><div class="d-hero-in">'+
+      '<div class="d-hero-poster">'+(f.poster?'<img src="'+esc(f.poster)+'" alt="《'+esc(f.title)+'》海报" />':posterArt(f))+'</div>'+
+      '<div class="d-hero-main">'+
+        '<h3 id="dTitle">'+esc(f.title)+'</h3>'+
+        '<div class="d-orig">'+esc(f.originalTitle||"")+'</div>'+
+        '<div class="d-badges">'+
+          (rt?'<span class="d-badge rate">'+esc(rt.label)+' '+rt.v.toFixed(1)+' '+stars(rt.v)+'</span>':"")+
+          (f.year?'<span class="d-badge">'+f.year+'</span>':"")+
+          '<span class="d-badge">'+esc(f.category||"电影")+'</span>'+
+          (f.info?'<span class="d-badge">'+esc(f.info)+'</span>':
+            (f.duration?'<span class="d-badge">'+f.duration+' 分钟</span>':""))+
+          (maxQ?'<span class="d-badge">最高 '+esc(maxQ.label)+'</span>':"")+
+          (res.mine.length?'<span class="d-badge">可直接播放</span>':"")+
+        '</div>'+
+        '<div class="d-actions">'+
+          '<button class="btn gold" type="button" id="dAiPick">AI选版'+(best?" · 一键播放":"")+'</button>'+
+          '<button class="btn ghostlight'+(inList?" on":"")+'" type="button" id="dFav">'+
+            (inList?"已加入片单 ✓":"加入片单 / 收藏")+'</button>'+
+          (res.yt.length?'<button class="btn ghostlight" type="button" id="dTrailer">看官方预告</button>':"")+
+        '</div>'+
+      '</div>'+
+    '</div></div>';
+
+  var filters='<div class="res-filters">'+
+    '<button class="chip'+(detailState.onlyPlayable?" on":"")+'" type="button" id="fPlayable">只看可直接播放</button>'+
+    '<span class="flabel">清晰度</span><select id="fQuality" aria-label="按清晰度筛选">'+
+      [["all","全部清晰度"],["4k","4K"],["1080","1080p 及以上"],["720","720p 及以上"],["sd","480p 及以下"]]
+      .map(function(o){return '<option value="'+o[0]+'"'+(detailState.quality===o[0]?" selected":"")+'>'+o[1]+'</option>';}).join("")+
+    '</select>'+
+    '<span class="flabel">字幕</span><select id="fSubLang" aria-label="按字幕语言筛选">'+
+      [["all","全部字幕"],["zh","有中文字幕"],["en","有英文字幕"]]
+      .map(function(o){return '<option value="'+o[0]+'"'+(detailState.subLang===o[0]?" selected":"")+'>'+o[1]+'</option>';}).join("")+
+    '</select></div>';
+
+  var tabs=[["providers","正版观看",provCount],["youtube","YouTube",res.yt.length],
+            ["mine","我的片源",res.mine.length],["subs","字幕",res.subs.length]];
+  var tabsHtml='<div class="res-tabs" role="tablist">'+tabs.map(function(t){
+    return '<button class="res-tab'+(detailState.tab===t[0]?" on":"")+'" type="button" role="tab" data-tab="'+t[0]+'">'+
+      t[1]+'<span class="cnt">'+t[2]+'</span></button>';
+  }).join("")+'</div>';
+
+  var panel="";
+  if(detailState.tab==="providers") panel=providersPanel(f,res);
+  else if(detailState.tab==="youtube") panel=youtubePanel(f,res);
+  else if(detailState.tab==="mine") panel=minePanel(f,res,best);
+  else panel=subsPanel(f,res,best);
+
+  var castHtml="";
+  if(f.castFull&&f.castFull.length){
+    castHtml=f.castFull.map(function(c){
+      return '<li><span class="who">'+esc(c.name)+'</span>'+
+        (c.character?'<span class="role">饰 '+esc(c.character)+'</span>':"")+'</li>';
+    }).join("");
+  } else if(f.cast&&f.cast.length){
+    castHtml=f.cast.map(function(n){return '<li><span class="who">'+esc(n)+'</span></li>';}).join("");
+  }
+  var side='<aside class="d-side">'+
+    '<div class="side-box"><h4>基本信息</h4><dl>'+
+      '<dt>年份</dt><dd>'+(f.year||"—")+'</dd>'+
+      '<dt>国家/地区</dt><dd>'+esc(f.country||"—")+'</dd>'+
+      '<dt>类型</dt><dd>'+esc((f.genre||[]).join(" / ")||"—")+'</dd>'+
+      '<dt>'+(/季|集/.test(f.info||"")?"季集":"片长")+'</dt><dd>'+
+        esc(f.info||(f.duration?f.duration+" 分钟":"—"))+'</dd>'+
+      (rt?'<dt>评分</dt><dd>'+esc(rt.label)+' '+rt.v.toFixed(1)+
+        (f.votes?'（'+fmtNum(f.votes)+' 人）':"")+'</dd>':"")+
+      '<dt>分类</dt><dd>'+esc(f.category||"电影")+'</dd>'+
+    '</dl></div>'+
+    '<div class="side-box"><h4>演职人员</h4>'+
+      '<p class="kv" style="margin:0 0 10px">导演 / 主创 <b>'+esc(f.director||"—")+'</b></p>'+
+      (castHtml?'<ul class="cast-list">'+castHtml+'</ul>':'<p class="kv">暂无演职数据</p>')+
+    '</div>'+
+    '<div class="side-box"><h4>我的片单（'+myList.length+'）</h4>'+
+      (myList.length
+        ? '<ul class="mylist">'+myList.map(function(x,i){
+            return '<li><span>'+esc(x.title)+(x.year?' ('+x.year+')':"")+'</span>'+
+              '<button class="rm" type="button" data-unfav="'+i+'" aria-label="移出片单">✕</button></li>';
+          }).join("")+'</ul>'+
+          '<button class="btn small" type="button" id="dExportList">导出片单 JSON</button>'+
+          '<p class="attr">片单在本次打开期间保留；导出 JSON 存回你的 GitHub 仓库，下次用「数据源」加载即可恢复（含自有片源）。</p>'
+        : '<p class="kv" style="margin:0">点上方「加入片单 / 收藏」，把想看的片子收进来，可导出 JSON 存回 GitHub。</p>')+
+    '</div>'+
+    '<div class="side-box"><h4>外部条目</h4><div class="row">'+
+      (f.tmdbUrl?'<a class="btn small" target="_blank" rel="noopener" href="'+esc(f.tmdbUrl)+'">TMDB</a>':"")+
+      '<a class="btn small" target="_blank" rel="noopener" href="https://search.douban.com/movie/subject_search?search_text='+
+        encodeURIComponent(f.title+" "+(f.year||""))+'">豆瓣</a>'+
+      '<a class="btn small" target="_blank" rel="noopener" href="'+
+        (f.imdbId?("https://www.imdb.com/title/"+encodeURIComponent(f.imdbId)+"/")
+                 :("https://www.imdb.com/find/?q="+encodeURIComponent(f.originalTitle||f.title)))+'">IMDb</a>'+
+    '</div></div>'+
+  '</aside>';
+
+  $("#detailBody").innerHTML=hero+
+    '<div class="d-cols"><div class="d-main">'+
+      '<h4>剧情概要</h4><p class="synopsis">'+esc(f.synopsis||"暂无剧情简介。")+'</p>'+
+      '<div class="res-head"><h4 style="margin:0">资源区</h4></div>'+
+      '<p class="res-note">只聚合正版观看渠道、YouTube 官方预告/嵌入与你的自有片源（GitHub movies.json / 本地导入 / 内置公版），不索引磁力、网盘分享与第三方盗版在线源。</p>'+
+      filters+tabsHtml+panel+
+    '</div>'+side+'</div>';
+  bindDetail(f,res,best);
+}
+function providersPanel(f,res){
+  if(detailState.onlyPlayable)
+    return '<div class="res-empty"><b>正版渠道需跳转到平台观看</b>，不在站内直接播放。取消「只看可直接播放」可查看全部平台。</div>';
+  if(!res.provRegions.length)
+    return '<div class="res-empty"><b>暂无正版观看渠道数据。</b>'+
+      (f.tmdbId?'TMDB 未返回该片的平台信息，可到 TMDB / JustWatch 条目页查看。'
+               :'接入 TMDB（右上角「数据源」）后打开条目，即可看到各地区正版平台；也可以先看 YouTube 预告，或把自有片源加到「我的片源」。')+'</div>';
+  var idx=Math.min(detailState.region,res.provRegions.length-1);
+  var region=res.provRegions[idx];
+  var chips=res.provRegions.length>1
+    ? '<div class="region-chips"><span class="flabel" style="font-size:.83rem;font-weight:800;color:var(--muted)">地区</span>'+
+      res.provRegions.map(function(r,i){
+        return '<button class="chip'+(i===idx?" on":"")+'" type="button" data-region="'+i+'">'+
+          esc(r.region)+' '+r.items.length+'</button>';
+      }).join("")+'</div>'
+    : "";
+  var cards=region.items.map(function(p){
+    return '<div class="res-card"><div class="grow">'+
+      '<div class="res-src">正版平台 · '+esc(region.region)+'</div>'+
+      '<div class="res-name">'+esc(p.name)+'</div>'+
+      '<div class="res-tags">'+(p.kind?'<span class="tag q">'+esc(p.kind)+'</span>':"")+
+      (f.info?'<span class="tag">'+esc(f.info)+'</span>':"")+'</div></div>'+
+      '<div class="acts">'+(region.link
+        ? '<a class="btn small primary" target="_blank" rel="noopener" href="'+esc(region.link)+'">打开观看渠道 ↗</a>'
+        : "")+'</div></div>';
+  }).join("");
+  return chips+'<div class="res-list">'+cards+'</div>'+
+    '<p class="attr">观看渠道数据由 JustWatch 提供（经 TMDB），按钮跳转到渠道汇总页，实际可用性与价格以平台为准。</p>';
+}
+function youtubePanel(f,res){
+  var typeNames={Trailer:"官方预告",Teaser:"先导预告",Clip:"片段",Featurette:"幕后特辑",OpeningCredits:"片头"};
+  var list=res.yt.filter(function(v){
+    if(detailState.quality!=="all") return false; /* 嵌入画质由 YouTube 自适应，无固定档位 */
+    if(detailState.subLang==="zh"&&!/^zh/.test(v.lang||"")) return false;
+    if(detailState.subLang==="en"&&!/^en/.test(v.lang||"")) return false;
+    return true;
   });
-  $("#detailBody").querySelectorAll("[data-goto-tool]").forEach(function(b){
+  var cards=list.map(function(v){
+    return '<div class="res-card"><div class="grow">'+
+      '<div class="res-src">YouTube 官方嵌入</div>'+
+      '<div class="res-name">'+esc(v.name)+'</div>'+
+      '<div class="res-tags"><span class="tag q">'+esc(typeNames[v.type]||v.type||"视频")+'</span>'+
+      (v.lang?'<span class="tag">'+esc(v.lang)+'</span>':"")+
+      '<span class="tag">画质自适应 · 可切字幕翻译</span></div></div>'+
+      '<div class="acts"><button class="btn small primary" type="button" data-ytplay="'+esc(v.key)+'">站内播放</button>'+
+      '<a class="btn small" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+esc(v.key)+'">YouTube 打开 ↗</a></div></div>';
+  }).join("");
+  if(!cards) cards='<div class="res-empty"><b>当前筛选下没有官方视频。</b>'+
+    (detailState.quality!=="all"?'YouTube 嵌入为自适应画质，不参与清晰度筛选，清空清晰度可查看。':
+     '接入 TMDB 后可自动带出官方预告；也可以用下方搜索找预告。')+'</div>';
+  return '<div class="res-list">'+cards+
+    '<div class="res-card"><div class="grow"><div class="res-src">YouTube 搜索</div>'+
+    '<div class="res-name">搜索《'+esc(f.title)+'》预告与官方片段</div></div>'+
+    '<div class="acts"><a class="btn small" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+
+    encodeURIComponent((f.originalTitle||f.title)+" "+(f.year||"")+" trailer")+'">去 YouTube 搜 ↗</a></div></div></div>';
+}
+function minePanel(f,res,best){
+  var html="";
+  if(best){
+    html+='<div class="ai-pick"><div class="ai-score">'+best.ai.score+'<span>AI选版分</span></div>'+
+      '<div class="grow"><b class="t">推荐：'+esc(best.res.label)+'</b>'+
+      '<div class="why">'+esc(best.res.origin)+' · '+esc(best.ai.why.join(" · "))+'</div></div>'+
+      '<button class="btn gold" type="button" id="dAiPlay">一键播放</button></div>';
+  }
+  var list=res.mine.filter(function(r){return resPasses(r,f);});
+  if(!res.mine.length){
+    html+='<div class="res-empty"><b>还没有自有片源。</b>内置公版/开源电影会直接出现在这里；'+
+      '你也可以在下方粘贴自己的合法链接（YouTube / B站 / Vimeo / 视频直链）挂到这部片上，'+
+      '或通过右上角「数据源」从 GitHub movies.json / 本地文件批量导入带 sources 的条目。</div>';
+  } else if(!list.length){
+    html+='<div class="res-empty"><b>当前筛选下没有片源。</b>放宽清晰度或字幕条件再看。</div>';
+  } else {
+    html+='<div class="res-list">'+list.map(function(r){
+      var isBest=best&&best.res===r;
+      return '<div class="res-card'+(isBest?" best":"")+'"><div class="grow">'+
+        '<div class="res-src">'+esc(r.origin)+'</div>'+
+        '<div class="res-name">'+esc(r.label)+'</div>'+
+        '<div class="res-tags">'+tagHtml(r,f,isBest)+'</div></div>'+
+        '<div class="acts">'+
+        (r.kind==="direct"
+          ? '<button class="btn small primary" type="button" data-dplay="'+r.idx+'">播放</button>'+
+            '<a class="btn small gold" href="'+esc(r.url)+'" target="_blank" rel="noopener" download>下载</a>'
+          : '<button class="btn small primary" type="button" data-embedplay="'+r.embedIdx+'">站内播放</button>')+
+        '</div></div>';
+    }).join("")+'</div>';
+  }
+  html+='<div class="add-link"><input type="url" id="dAddInput" '+
+    'placeholder="粘贴你的合法链接加入「我的片源」：YouTube / B站 / Vimeo / MP4 直链 / m3u8…" />'+
+    '<button class="btn" type="button" id="dAddBtn">加入我的片源</button></div>'+
+    '<p class="attr">只接受你有权使用的链接；磁力、ed2k 与网盘分享链接会被拒绝。加入后可用侧栏「导出片单 JSON」存回 GitHub 长期保存。</p>';
+  return html;
+}
+function subsPanel(f,res,best){
+  var cards=res.subs.map(function(s){
+    var ext=(s.url.match(/\.(srt|vtt)(\?|$)/i)||[])[1]||"字幕文件";
+    return '<div class="res-card"><div class="grow">'+
+      '<div class="res-src">字幕轨 · 来自片库数据</div>'+
+      '<div class="res-name">'+esc(s.name)+'字幕</div>'+
+      '<div class="res-tags"><span class="tag q">'+esc(ext.toUpperCase())+'</span>'+
+      (s.lang==="zh"?'<span class="tag zh">中文字幕</span>':"")+'</div></div>'+
+      '<div class="acts">'+(best&&best.res.kind==="direct"
+        ? '<button class="btn small primary" type="button" data-subplay="'+esc(s.lang)+'">播放并启用</button>' : "")+
+      '<a class="btn small" href="'+esc(s.url)+'" target="_blank" rel="noopener" download>下载字幕</a></div></div>';
+  }).join("");
+  if(!cards) cards='<div class="res-empty"><b>暂无内置字幕轨。</b>'+
+    (res.yt.length?'YouTube 官方视频可在播放时切换自动翻译字幕（中文 / 日文 / 韩文等）。':'')+
+    '播放自有片源时，可在播放器下方加载你自己的 .srt / .vtt 字幕文件；'+
+    '在 GitHub movies.json 里为条目添加 subtitles 字段后，这里会列出可用语言。</div>';
+  return '<div class="res-list">'+cards+'</div>'+
+    '<div class="row" style="margin-top:14px">'+
+    '<button class="btn small" type="button" id="dLoadSub">加载我的字幕文件（.srt / .vtt）</button>'+
+    (res.yt.length?'<button class="btn small" type="button" id="dYtSub">去 YouTube 用自动翻译字幕</button>':"")+
+    '</div>';
+}
+function playResource(f,r){
+  closeModal();
+  if(r.kind==="embed"){ playEmbed(r.embed,f.title); return; }
+  playFilm(f,r.idx,true);
+}
+function playEmbed(e,title){
+  var stage=$("#stage");
+  var src=e.kind==="bilibili"
+    ? "https://player.bilibili.com/player.html?bvid="+encodeURIComponent(e.id)+"&autoplay=1"
+    : "https://player.vimeo.com/video/"+encodeURIComponent(e.id)+"?autoplay=1";
+  stage.innerHTML='<iframe src="'+src+'" allowfullscreen scrolling="no" '+
+    'allow="autoplay; fullscreen; picture-in-picture"></iframe>';
+  state.current={title:title,sources:[]}; state.sourceIdx=0;
+  $("#nowTitle").textContent="《"+title+"》";
+  $("#nowSub").textContent=e.label;
+  $("#nowRate").style.display="none";
+  $("#qualitySel").innerHTML='<option value="0">平台自适应画质</option>';
+  $("#dlBtn").style.display="none";
+  document.getElementById("player").scrollIntoView({behavior:"smooth"});
+}
+function addMyLink(f,raw){
+  var url=String(raw||"").trim();
+  if(!url){ toast("先粘贴一个链接"); return; }
+  if(/^(magnet|ed2k):/i.test(url)||/(pan\.baidu|drive\.uc|aliyundrive|alipan|quark|123pan|xunlei)\./i.test(url)){
+    toast("不支持磁力 / ed2k / 网盘分享链接，请粘贴正版平台或自有直链"); return;
+  }
+  var yt=parseYouTubeId(url);
+  if(yt){
+    f.videos=f.videos||[];
+    if(!f.videos.some(function(v){return v.key===yt;}))
+      f.videos.unshift({key:yt,name:"我加入的 YouTube 视频",type:"",lang:""});
+    if(!f.youtube) f.youtube=yt;
+    detailState.tab="youtube"; renderDetail();
+    toast("已加入 YouTube 官方嵌入"); return;
+  }
+  var bili=url.match(/bilibili\.com\/video\/(BV[0-9A-Za-z]+)/)||url.match(/^(BV[0-9A-Za-z]{10})$/);
+  var vimeo=url.match(/vimeo\.com\/(\d+)/);
+  if(bili||vimeo){
+    f.embeds=f.embeds||[];
+    f.embeds.push(bili
+      ? {kind:"bilibili",id:bili[1],label:"B站视频 "+bili[1],origin:"我的链接"}
+      : {kind:"vimeo",id:vimeo[1],label:"Vimeo 视频 "+vimeo[1],origin:"我的链接"});
+    detailState.tab="mine"; renderDetail();
+    toast("已加入我的片源（官方嵌入播放）"); return;
+  }
+  var arch=url.match(/archive\.org\/(?:details|embed|download)\/([^/?#]+)/);
+  if(arch&&!/\.mp4(\?|$)/i.test(url)){
+    var id=decodeURIComponent(arch[1]);
+    toast("正在读取 Internet Archive 文件列表…");
+    fetch("https://archive.org/metadata/"+encodeURIComponent(id))
+      .then(function(r){return r.json();})
+      .then(function(d){
+        var files=(d.files||[]).filter(function(x){return /\.(mp4|webm|mov)$/i.test(x.name);});
+        if(!files.length){ toast("该条目没有可直接播放的视频文件"); return; }
+        files.sort(function(a,b){return (b.height||0)-(a.height||0);});
+        f.sources=f.sources||[];
+        files.slice(0,4).forEach(function(x){
+          f.sources.push({label:(x.height?x.height+"p · ":"")+x.name,
+            url:ia(id,x.name),origin:"我的链接 · Internet Archive"});
+        });
+        detailState.tab="mine"; renderDetail();
+        toast("已加入 "+Math.min(4,files.length)+" 条片源");
+      })
+      .catch(function(){ toast("读取失败，请确认链接正确后重试"); });
+    return;
+  }
+  if(/^https?:\/\//i.test(url)&&/\.(mp4|webm|mov|m4v|m3u8)(\?|$)/i.test(url)){
+    var fname=decodeURIComponent(url.split("/").pop().split("?")[0]);
+    var q=parseQuality(fname);
+    f.sources=f.sources||[];
+    f.sources.push({label:(q?q.label+" · ":"")+(/\.m3u8/i.test(url)?"HLS 流 · ":"直链 · ")+fname,
+      url:url,origin:"我的链接"});
+    detailState.tab="mine"; renderDetail();
+    toast("已加入我的片源"); return;
+  }
+  toast("未识别为可播放链接：支持 YouTube / B站 / Vimeo / MP4 直链 / m3u8 / archive.org");
+}
+function exportMyList(){
+  var data=myList.map(function(f){
+    return {title:f.title,originalTitle:f.originalTitle||"",year:f.year||"",country:f.country||"",
+      category:f.category||"电影",genre:f.genre||[],director:f.director||"",cast:f.cast||[],
+      douban:f.douban||null,tmdbRating:f.tmdbRating||null,duration:f.duration||null,
+      info:f.info||"",poster:f.poster||"",synopsis:f.synopsis||"",
+      sources:(f.sources||[]).map(function(s){return {label:s.label,url:s.url,origin:s.origin||""};}),
+      subtitles:f.subtitles||undefined,youtube:f.youtube||undefined};
+  });
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="movies.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  toast("已导出片单 movies.json，可存回 GitHub 仓库");
+}
+function bindDetail(f,res,best){
+  var body=$("#detailBody");
+  body.querySelectorAll("[data-tab]").forEach(function(b){
+    b.addEventListener("click",function(){ detailState.tab=b.getAttribute("data-tab"); renderDetail(); });
+  });
+  body.querySelectorAll("[data-region]").forEach(function(b){
+    b.addEventListener("click",function(){ detailState.region=+b.getAttribute("data-region"); renderDetail(); });
+  });
+  var fp=$("#fPlayable");
+  if(fp) fp.addEventListener("click",function(){
+    detailState.onlyPlayable=!detailState.onlyPlayable; renderDetail(); });
+  var fq=$("#fQuality");
+  if(fq) fq.addEventListener("change",function(){ detailState.quality=this.value; renderDetail(); });
+  var fs=$("#fSubLang");
+  if(fs) fs.addEventListener("change",function(){ detailState.subLang=this.value; renderDetail(); });
+
+  var fav=$("#dFav");
+  if(fav) fav.addEventListener("click",function(){
+    if(inMyList(f)){ myList=myList.filter(function(x){return filmKey(x)!==filmKey(f);});
+      toast("已移出片单"); }
+    else { myList.push(f); toast("已加入片单（共 "+myList.length+" 部）"); }
+    renderDetail();
+  });
+  body.querySelectorAll("[data-unfav]").forEach(function(b){
     b.addEventListener("click",function(){
-      closeModal(); showTool(b.getAttribute("data-goto-tool"));
-      document.getElementById(b.getAttribute("data-goto-tool")).scrollIntoView({behavior:"smooth"});
+      myList.splice(+b.getAttribute("data-unfav"),1); renderDetail(); });
+  });
+  var ex=$("#dExportList");
+  if(ex) ex.addEventListener("click",exportMyList);
+
+  function aiPick(){
+    if(best){ playResource(f,best.res);
+      toast("AI选版："+best.res.label+"（"+best.ai.score+" 分）"); return; }
+    if(res.yt.length){ closeModal(); playYouTube(res.yt[0].key,f.title);
+      toast("暂无自有片源，先播放官方预告"); return; }
+    detailState.tab=res.provRegions.length?"providers":"mine"; renderDetail();
+    toast(res.provRegions.length?"暂无可直接播放片源，已切到正版观看渠道"
+                                :"暂无片源，可在「我的片源」粘贴自有链接");
+  }
+  var ai=$("#dAiPick"); if(ai) ai.addEventListener("click",aiPick);
+  var aip=$("#dAiPlay"); if(aip) aip.addEventListener("click",aiPick);
+  var tr=$("#dTrailer");
+  if(tr) tr.addEventListener("click",function(){
+    closeModal(); playYouTube(res.yt[0].key,f.title); });
+
+  body.querySelectorAll("[data-dplay]").forEach(function(b){
+    b.addEventListener("click",function(){
+      closeModal(); playFilm(f,+b.getAttribute("data-dplay"),true); });
+  });
+  body.querySelectorAll("[data-embedplay]").forEach(function(b){
+    b.addEventListener("click",function(){
+      closeModal(); playEmbed(f.embeds[+b.getAttribute("data-embedplay")],f.title); });
+  });
+  body.querySelectorAll("[data-ytplay]").forEach(function(b){
+    b.addEventListener("click",function(){
+      closeModal(); playYouTube(b.getAttribute("data-ytplay"),f.title); });
+  });
+  body.querySelectorAll("[data-subplay]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var lang=b.getAttribute("data-subplay");
+      closeModal();
+      if(best&&best.res.kind==="direct"){
+        playFilm(f,best.res.idx,true);
+        var sel=$("#subSel");
+        if(sel&&f.subtitles&&f.subtitles[lang]){
+          sel.value=lang;
+          sel.dispatchEvent(new Event("change"));
+        }
+      }
     });
   });
-  var dy=$("#dYt"); if(dy) dy.addEventListener("click",function(){ closeModal(); playYouTube(f.youtube,f.title); });
+  var addBtn=$("#dAddBtn"), addInput=$("#dAddInput");
+  if(addBtn&&addInput){
+    addBtn.addEventListener("click",function(){ addMyLink(f,addInput.value); });
+    addInput.addEventListener("keydown",function(e){
+      if(e.key==="Enter") addMyLink(f,addInput.value); });
+  }
+  var ls=$("#dLoadSub");
+  if(ls) ls.addEventListener("click",function(){
+    closeModal();
+    document.getElementById("player").scrollIntoView({behavior:"smooth"});
+    $("#subFile").click();
+  });
+  var ys=$("#dYtSub");
+  if(ys) ys.addEventListener("click",function(){
+    closeModal(); playYouTube(res.yt[0].key,f.title); });
 }
 function closeModal(){ $("#modal").classList.remove("show"); document.body.style.overflow=""; }
 $("#modalClose").addEventListener("click",closeModal);
@@ -2784,18 +3334,18 @@ function analyzeLink(raw){
       .catch(function(){ box.innerHTML+='<p class="desc">读取失败，请确认链接正确后重试。</p>'; });
     return;
   }
-  if(/^magnet:/i.test(url)){
-    var name=(url.match(/dn=([^&]+)/)||[])[1];
-    box.innerHTML='<span class="type-tag">识别结果：<b>磁力链</b>'+(name?' · '+esc(decodeURIComponent(name.replace(/\+/g," "))):"")+'</span>'+
-      '<p class="desc">磁力链需用 BT 客户端下载（如 qBittorrent），浏览器无法直接播放。</p>'+
-      '<div class="row"><button class="btn small" type="button" data-copy="'+esc(url)+'">复制磁力链</button></div>';
-    bindCopy(box); return;
+  if(/^(magnet|ed2k):/i.test(url) || /(pan\.baidu|drive\.uc|aliyundrive|alipan|quark|123pan|xunlei)\./i.test(url)){
+    box.innerHTML='<span class="type-tag">不支持此类链接</span>'+
+      '<p class="desc">本站只聚合正版观看渠道、官方嵌入与你自己的合法片源，不处理磁力 / ed2k / 网盘分享链接。'+
+      '可以粘贴 YouTube、Bilibili、Vimeo 或你有权使用的视频直链。</p>';
+    return;
   }
-  if(/^ed2k:/i.test(url)){
-    box.innerHTML='<span class="type-tag">识别结果：<b>ed2k 链接</b></span>'+
-      '<p class="desc">需用 eMule / aMule 等客户端下载。</p>'+
-      '<div class="row"><button class="btn small" type="button" data-copy="'+esc(url)+'">复制链接</button></div>';
-    bindCopy(box); return;
+  var vimeo=url.match(/vimeo\.com\/(\d+)/);
+  if(vimeo){
+    box.innerHTML='<span class="type-tag">识别结果：<b>Vimeo 视频</b> · '+esc(vimeo[1])+'</span>'+
+      '<div class="stage" style="border-radius:14px;overflow:hidden"><iframe src="https://player.vimeo.com/video/'+
+      vimeo[1]+'" allowfullscreen></iframe></div>';
+    return;
   }
   if(/\.m3u8(\?|$)/i.test(url)){
     var ff='ffmpeg -i "'+url+'" -c copy output.mp4';
@@ -2869,7 +3419,7 @@ function normalizeFilm(f){
     duration:f.duration?+f.duration:null,
     poster:safeUrl(f.poster), synopsis:f.synopsis||"", category:f.category||"电影", info:f.info||"",
     sources:(Array.isArray(f.sources)?f.sources:[]).filter(function(s){return s&&safeUrl(s.url);})
-      .map(function(s){return {label:s.label||"播放源",url:safeUrl(s.url)};}),
+      .map(function(s){return {label:s.label||"播放源",url:safeUrl(s.url),origin:s.origin||"导入片源"};}),
     subtitles:(function(){ if(!f.subtitles||typeof f.subtitles!=="object") return undefined;
       var o={}; Object.keys(f.subtitles).forEach(function(k){ var u=safeUrl(f.subtitles[k]); if(u) o[k]=u; });
       return Object.keys(o).length?o:undefined; })(),
@@ -3418,6 +3968,9 @@ function loadTmdbDetail(f){
     if(d.vote_count) f.votes=d.vote_count;
     var credits=d.credits||{};
     f.cast=(credits.cast||[]).slice(0,8).map(function(c){return c.name;});
+    f.castFull=(credits.cast||[]).slice(0,10).map(function(c){
+      return {name:c.name,character:c.character||""}; });
+    if(d.backdrop_path) f.backdrop="https://image.tmdb.org/t/p/w780"+d.backdrop_path;
     if(f.mediaType==="tv"){
       f.director=(d.created_by||[]).map(function(c){return c.name;}).join(" / ")||"—";
       var statusMap={"Returning Series":"更新中","Ended":"已完结","Canceled":"已取消","In Production":"制作中"};
@@ -3439,21 +3992,29 @@ function loadTmdbDetail(f){
       return score(a)-score(b);
     });
     if(vids.length) f.youtube=vids[0].key;
+    f.videos=vids.slice(0,8).map(function(v){
+      return {key:v.key,name:v.name||"官方视频",type:v.type||"",lang:v.iso_639_1||""}; });
     var prov=d["watch/providers"]&&d["watch/providers"].results;
     if(prov){
       var regions=["CN","TW","HK","US","GB","JP","KR"];
-      for(var i=0;i<regions.length;i++){
-        var r=prov[regions[i]];
-        if(!r) continue;
-        var names=[];
+      var kindNames={flatrate:"包月订阅",free:"免费",ads:"免费含广告",rent:"租赁",buy:"购买"};
+      f.providersByRegion=[];
+      regions.forEach(function(code){
+        var r=prov[code]; if(!r) return;
+        var items=[], seen={};
         ["flatrate","free","ads","rent","buy"].forEach(function(kind){
           (r[kind]||[]).forEach(function(pr){
-            if(names.indexOf(pr.provider_name)<0) names.push(pr.provider_name); });
+            if(seen[pr.provider_name]) return; seen[pr.provider_name]=1;
+            items.push({name:pr.provider_name,kind:kindNames[kind]||kind});
+          });
         });
-        if(names.length){
-          f.providers={region:regionName(regions[i]),names:names.slice(0,10),link:r.link||""};
-          break;
-        }
+        if(items.length) f.providersByRegion.push(
+          {code:code,region:regionName(code),items:items.slice(0,14),link:r.link||""});
+      });
+      if(f.providersByRegion.length){
+        var first=f.providersByRegion[0];
+        f.providers={region:first.region,
+          names:first.items.map(function(x){return x.name;}),link:first.link};
       }
     }
     collectTmdb([f]);
